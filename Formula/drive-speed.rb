@@ -22,9 +22,9 @@ class DriveSpeed < Formula
 
   def caveats
     <<~EOS
-      Run drive-speed to launch the app.
-      To add the Applications icon, install the companion cask once:
-        brew install --cask guerrerocarlos/tap/drive-speed-app
+      Run drive-speed to launch the app and add its Applications shortcut.
+      To restore the shortcut, choose Drive Speed → Add to Applications.
+      When uninstalling, move the app-created shortcut to the Trash.
       Quit Drive Speed before updating with brew upgrade #{full_name}.
     EOS
   end

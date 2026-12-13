@@ -62,10 +62,31 @@ jobs:
             if git diff --quiet -- "Formula/$name.rb" "Casks/$name-app.rb"; then continue; fi
             formula="guerrerocarlos/tap/$name"
             brew trust --formula "$formula"
-            brew trust --cask "$formula-app"
-            brew install "$formula" "$formula-app"
-            brew test "$formula"
-            if [[ "$name" = drive-speed ]]; then app="Drive Speed.app"; else app="Storage Saver Studio.app"; fi
+            if [[ "$name" = drive-speed ]]; then
+              app="Drive Speed.app"
+              brew install "$formula"
+              brew test "$formula"
+              test ! -e "/Applications/$app"
+              test ! -L "/Applications/$app"
+              drive-speed
+              for attempt in {1..30}; do
+                if [[ -L "/Applications/$app" ]]; then break; fi
+                sleep 1
+              done
+              test -L "/Applications/$app"
+              test "$(readlink "/Applications/$app")" = "$(brew --prefix)/opt/drive-speed/$app"
+              test "/Applications/$app" -ef "$(brew --prefix drive-speed)/$app"
+              test -s "/Applications/$app/Contents/Resources/DriveSpeed.icns"
+              # Move only the shortcut we just verified to exercise legacy cask installs too.
+              mv "/Applications/$app" "$RUNNER_TEMP/first-launch.app"
+              brew trust --cask "$formula-app"
+              brew install --cask "$formula-app"
+            else
+              app="Storage Saver Studio.app"
+              brew trust --cask "$formula-app"
+              brew install "$formula" "$formula-app"
+              brew test "$formula"
+            fi
             test -L "/Applications/$app"
             test "/Applications/$app" -ef "$(brew --prefix)/opt/$name/$app"
             brew uninstall --cask "$formula-app"

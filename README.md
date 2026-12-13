@@ -12,11 +12,13 @@ brew install guerrerocarlos/tap/storage-saver-studio guerrerocarlos/tap/storage-
 
 ### Drive Speed
 
-Apple Silicon, macOS 14 or later. Includes the benchmark and an Applications shortcut.
+Apple Silicon, macOS 14 or later. The first launch creates an Applications shortcut that follows upgrades.
 
 ```sh
-brew install guerrerocarlos/tap/drive-speed guerrerocarlos/tap/drive-speed-app
+brew install guerrerocarlos/tap/drive-speed && drive-speed
 ```
+
+Drive Speed uses `/Applications` or, if it can’t write there, `~/Applications`. The app leaves existing shortcuts and apps in place. To restore the icon, choose **Drive Speed → Add to Applications**. When uninstalling the formula, move the app-created shortcut to the Trash. If you already installed the companion cask, keep it to manage your existing shortcut.
 
 ### Drive Viewer
 
@@ -26,7 +28,7 @@ Apple Silicon, macOS 14 or later. Includes the native disk usage map and an Appl
 brew install guerrerocarlos/tap/drive-viewer guerrerocarlos/tap/drive-viewer-app
 ```
 
-For all three apps, the formula owns the binary and Terminal launcher. The companion cask manages the shortcut in `/Applications` or your chosen `--appdir`. Include both names on a first install so Homebrew can ask for each permission. The apps use ad hoc signing and have no Apple notarization.
+For all three apps, the formula owns the binary and Terminal launcher. For Drive Viewer and Storage Saver Studio, the companion cask manages the shortcut in `/Applications` or your chosen `--appdir`. Include both names on a first install so Homebrew can ask for each permission. The apps use ad hoc signing and have no Apple notarization.
 
 ### NetSpeedMonitor
 
