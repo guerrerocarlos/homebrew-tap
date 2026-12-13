@@ -18,7 +18,15 @@ Apple Silicon, macOS 14 or later. Includes the benchmark and an Applications sho
 brew install guerrerocarlos/tap/drive-speed guerrerocarlos/tap/drive-speed-app
 ```
 
-For both apps, the formula owns the binary and Terminal launcher. The companion cask manages the shortcut in `/Applications` or your chosen `--appdir`. Include both names on a first install so Homebrew can ask for each permission. The apps use ad hoc signing and have no Apple notarization.
+### Drive Viewer
+
+Apple Silicon, macOS 14 or later. Includes the native disk usage map and an Applications shortcut.
+
+```sh
+brew install guerrerocarlos/tap/drive-viewer guerrerocarlos/tap/drive-viewer-app
+```
+
+For all three apps, the formula owns the binary and Terminal launcher. The companion cask manages the shortcut in `/Applications` or your chosen `--appdir`. Include both names on a first install so Homebrew can ask for each permission. The apps use ad hoc signing and have no Apple notarization.
 
 ### NetSpeedMonitor
 
