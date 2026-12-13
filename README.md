@@ -7,7 +7,7 @@ Use current Homebrew on macOS. Each command uses the shared public tap. Homebrew
 Apple Silicon, macOS 15 or later. Includes the editor, `sss-cli` and an Applications shortcut.
 
 ```sh
-brew install guerrerocarlos/tap/storage-saver-studio guerrerocarlos/tap/storage-saver-studio-app
+brew install guerrerocarlos/tap/storage-saver-studio && storage-saver-studio
 ```
 
 ### Drive Speed
@@ -18,8 +18,6 @@ Apple Silicon, macOS 14 or later. The first launch creates an Applications short
 brew install guerrerocarlos/tap/drive-speed && drive-speed
 ```
 
-Drive Speed uses `/Applications` or, if it can’t write there, `~/Applications`. The app leaves existing shortcuts and apps in place. To restore the icon, choose **Drive Speed → Add to Applications**. When uninstalling the formula, move the app-created shortcut to the Trash. If you already installed the companion cask, keep it to manage your existing shortcut.
-
 ### Drive Viewer
 
 Apple Silicon, macOS 14 or later. Includes the native disk usage map and an Applications shortcut.
@@ -28,7 +26,11 @@ Apple Silicon, macOS 14 or later. Includes the native disk usage map and an Appl
 brew install guerrerocarlos/tap/drive-viewer && drive-viewer
 ```
 
-Drive Viewer creates its own shortcut on first launch. You can restore it from **Drive Viewer → Add to Applications**. If you already have the shortcut cask, keep it installed. The apps use ad hoc signing and have no Apple notarization.
+### Applications shortcuts
+
+The commands above install one formula each and launch the app. On first launch each app adds a shortcut to `/Applications`, falling back to `~/Applications` if the shared folder isn’t writable. The shortcut follows Homebrew upgrades. Existing apps and shortcuts stay in place. If a standalone Studio copy occupies the default name, look for **Storage Saver Studio (Homebrew)**.
+
+To restore a missing shortcut, run the launcher again and choose **Add to Applications** in the app menu. When uninstalling the formula, move the app-created shortcut to the Trash. If you installed a shortcut cask previously, keep it to manage the existing shortcut, including a custom `--appdir`. All three apps use ad hoc signatures and have no Apple notarization.
 
 ### NetSpeedMonitor
 
@@ -46,7 +48,7 @@ brew install --HEAD --build-from-source guerrerocarlos/tap/journal-daemon
 
 ## Moving from an older tap
 
-Keep your old tap until Homebrew has moved the installed packages. Review the new package definitions and trust only the items you use. For example, if you installed both Studio and its Applications shortcut, run
+Keep your old tap until Homebrew has moved the installed packages. For a formula-only installation, skip the cask trust and reinstall steps. Review the new package definitions and trust only the items you use. For example, if you installed both Studio and its Applications shortcut, run
 
 ```sh
 brew tap guerrerocarlos/tap

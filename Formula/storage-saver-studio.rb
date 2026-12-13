@@ -56,8 +56,9 @@ class StorageSaverStudio < Formula
 
   def caveats
     <<~EOS
-      Run storage-saver-studio to open Studio. For a shortcut in /Applications, install
-        brew install --cask guerrerocarlos/tap/storage-saver-studio-app
+      Run storage-saver-studio to open Studio and create the Applications shortcut.
+      Restore it with Storage Saver Studio → Add to Applications.
+      When uninstalling, move the app-created shortcut to the Trash.
     EOS
   end
 
