@@ -36,9 +36,27 @@ brew install --HEAD --build-from-source guerrerocarlos/tap/journal-daemon
 
 ## Moving from an older tap
 
-Run `brew tap guerrerocarlos/tap` first. Review and trust each installed item individually, for example `brew trust --formula guerrerocarlos/tap/storage-saver-studio` and `brew trust --cask guerrerocarlos/tap/storage-saver-studio-app`. Then run `brew update`. The former taps publish Homebrew migration mappings. If Homebrew missed the transition, reinstall the affected item by its new fully qualified name. Keep the source-build flags for Journal Daemon.
+Keep your old tap until Homebrew has moved the installed packages. Review the new package definitions and trust only the items you use. For example, if you installed both Studio and its Applications shortcut, run
 
-Check the installed package sources with `brew info` before removing any old tap. Avoid forced untaps, which can uninstall packages. Photo Lab was renamed to Storage Saver Studio. An existing Photo Lab installation can stay in place.
+```sh
+brew tap guerrerocarlos/tap
+brew trust --formula guerrerocarlos/tap/storage-saver-studio
+brew trust --cask guerrerocarlos/tap/storage-saver-studio-app
+brew update
+```
+
+The old taps publish migration mappings that Homebrew reads during the update. If Homebrew already updated and skipped the shortcut because the new cask was untrusted, run the trust commands above and then repair just the shortcut.
+
+```sh
+brew reinstall --cask guerrerocarlos/tap/storage-saver-studio-app
+```
+
+- For Drive Speed, substitute `drive-speed` and `drive-speed-app`. Skip the cask steps if you only installed the formula.
+- For Journal Daemon, use `brew trust --formula guerrerocarlos/tap/journal-daemon` before updating. Keep the source-build flags if you reinstall it.
+- NetSpeedMonitor already uses the shared tap if you installed it from `guerrerocarlos/tap`.
+- An older Photo Lab installation can stay in place. Studio has a separate package name.
+
+Check the package sources with `brew info` and open the app from Applications. Once Studio and its shortcut use the shared tap, you can run `brew untap guerrerocarlos/storage-saver-studio`. If Homebrew reports that a package still needs an old tap, keep that tap and check the package before proceeding. Avoid forced untaps.
 
 ## Release maintenance
 
