@@ -28,7 +28,7 @@ brew install guerrerocarlos/tap/drive-viewer && drive-viewer
 
 ### Applications shortcuts
 
-The commands above install one formula each and launch the app. On first launch each app adds a shortcut to `/Applications`, falling back to `~/Applications` if the shared folder isn’t writable. The shortcut follows Homebrew upgrades. Existing apps and shortcuts stay in place. If a standalone Studio copy occupies the default name, look for **Storage Saver Studio (Homebrew)**.
+The commands above install one formula each and launch the app. On first launch each app adds a shortcut to `/Applications`, falling back to `~/Applications` if the shared folder isn’t writable. The shortcut follows Homebrew upgrades. Existing apps and shortcuts stay in place.
 
 To restore a missing shortcut, run the launcher again and choose **Add to Applications** in the app menu. When uninstalling the formula, move the app-created shortcut to the Trash. If you installed a shortcut cask previously, keep it to manage the existing shortcut, including a custom `--appdir`. All three apps use ad hoc signatures and have no Apple notarization.
 

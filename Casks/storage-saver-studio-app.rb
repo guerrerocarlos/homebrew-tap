@@ -28,7 +28,6 @@ cask "storage-saver-studio-app" do
 
   caveats <<~EOS
     Open Storage Saver Studio in Applications or run storage-saver-studio.
-    If another copy is present, look for Storage Saver Studio (Homebrew).
     Existing apps are never replaced.
   EOS
 end
