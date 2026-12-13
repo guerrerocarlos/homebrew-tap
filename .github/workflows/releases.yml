@@ -1,0 +1,84 @@
+name: Update Homebrew releases
+on:
+  schedule:
+    - cron: "12,42 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tap-releases
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for project in NetSpeedMonitor drive-speed storage-saver-studio; do
+            python3 scripts/sync.py "$project"
+          done
+          if ! git diff --quiet -- Formula Casks; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff -- Formula Casks > "$RUNNER_TEMP/pins.patch"
+          fi
+      - if: steps.sync.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-pins
+          path: ${{ runner.temp }}/pins.patch
+  publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-pins
+          path: ${{ runner.temp }}
+      - name: Verify the changed packages in Homebrew
+        run: |
+          set -euo pipefail
+          git apply "$RUNNER_TEMP/pins.patch"
+          brew update
+          brew tap guerrerocarlos/tap
+          tap="$(brew --repo guerrerocarlos/tap)"
+          cp Formula/*.rb "$tap/Formula/"
+          cp Casks/*.rb "$tap/Casks/"
+          for name in drive-speed storage-saver-studio; do
+            if git diff --quiet -- "Formula/$name.rb" "Casks/$name-app.rb"; then continue; fi
+            formula="guerrerocarlos/tap/$name"
+            brew trust --formula "$formula"
+            brew trust --cask "$formula-app"
+            brew install "$formula" "$formula-app"
+            brew test "$formula"
+            if [[ "$name" = drive-speed ]]; then app="Drive Speed.app"; else app="Storage Saver Studio.app"; fi
+            test -L "/Applications/$app"
+            test "/Applications/$app" -ef "$(brew --prefix)/opt/$name/$app"
+            brew uninstall --cask "$formula-app"
+            test ! -L "/Applications/$app"
+          done
+          if ! git diff --quiet -- Casks/netspeedmonitor.rb; then
+            brew trust --cask guerrerocarlos/tap/netspeedmonitor
+            brew install --cask guerrerocarlos/tap/netspeedmonitor
+            test -x "/Applications/NetSpeedMonitor.app/Contents/MacOS/NetSpeedMonitor"
+          fi
+      - name: Publish verified updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update verified Homebrew releases" -- Formula Casks
+          git push origin HEAD:main

@@ -1,8 +1,8 @@
 cask "netspeedmonitor" do
-  version "1.260115.1"
-  sha256 "78c2cbadb10b2cd7a536613b721bcbc276fa997e15c96d4aebe0aeb0a075dec2"
+  version "1.260410.8"
+  sha256 "4907b90d3a4a932f60e35a9c76122aa74198aaf509a34c842ac80340ba91104c"
 
-  url "https://github.com/guerrerocarlos/NetSpeedMonitor/releases/download/v1.260115.1/NetSpeedMonitor.zip"
+  url "https://github.com/guerrerocarlos/NetSpeedMonitor/releases/download/v1.260410.8/NetSpeedMonitor.zip"
   name "NetSpeed Monitor"
   desc "macOS menu bar application that displays real-time network upload/download speeds"
   homepage "https://github.com/guerrerocarlos/NetSpeedMonitor"
