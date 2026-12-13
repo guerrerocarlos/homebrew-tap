@@ -1,8 +1,8 @@
 cask "drive-viewer-app" do
   # Stage only the release checksum manifest. The formula installs and verifies
   # the app, and the shortcut follows its stable opt path across upgrades.
-  version "1.4.1"
-  sha256 "8710521d2db738beaebd9a28765f63bc384ee197f9481316b9dbc6b171a90eb7"
+  version "1.5.0"
+  sha256 "5410ac4707938e4124e9d9080f35a41198a41c0b57d8d8e8dc4cc6651c0d2577"
 
   url "https://github.com/guerrerocarlos/homebrew-tap/releases/download/drive-viewer-v#{version}/SHA256SUMS.txt"
   name "Drive Viewer"
