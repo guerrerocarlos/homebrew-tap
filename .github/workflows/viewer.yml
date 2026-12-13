@@ -1,0 +1,26 @@
+name: Test Drive Viewer installation
+on:
+  push:
+    paths:
+      - Formula/drive-viewer.rb
+      - Casks/drive-viewer-app.rb
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the first launch and legacy cask
+        run: |
+          set -euo pipefail
+          brew update
+          brew tap guerrerocarlos/tap
+          tap="$(brew --repo guerrerocarlos/tap)"
+          cp Formula/drive-viewer.rb "$tap/Formula/"
+          cp Casks/drive-viewer-app.rb "$tap/Casks/"
+          HOMEBREW_NO_AUTO_UPDATE=1 scripts/test-shortcut.sh drive-viewer
