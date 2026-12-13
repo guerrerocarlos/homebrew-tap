@@ -1,9 +1,9 @@
 class DriveViewer < Formula
   desc "Explore disk usage with an interactive map of files and folders"
   homepage "https://carlosguerrero.com/app/drive-viewer"
-  url "https://github.com/guerrerocarlos/homebrew-tap/releases/download/drive-viewer-v1.5.0/DriveViewer-1.5.0-macos-arm64.tar.gz"
-  version "1.5.0"
-  sha256 "62454a4a55c15ea1073ba89498c1c144342c9dfb02b1450c59c2965d73379a08"
+  url "https://github.com/guerrerocarlos/homebrew-tap/releases/download/drive-viewer-v1.5.1/DriveViewer-1.5.1-macos-arm64.tar.gz"
+  version "1.5.1"
+  sha256 "9c9e8c5f9e64d9b9e1e95078560e681e030a3b7bbf1fe1cca5daef9fb25ef675"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
