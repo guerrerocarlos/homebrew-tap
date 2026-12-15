@@ -1,7 +1,7 @@
 cask "storage-saver-studio-app" do
   # The formula owns the verified binary. This cask owns only the Finder shortcut.
-  version "1.2.1"
-  sha256 "45a6ba8ad2434042f49b69c1324bdb6cc54ecb557e8cb3f4e6b5202ea0a59250"
+  version "1.2.2"
+  sha256 "b1665ba0082c2e7be18df5c91ac3509037b8ffc6e8cca34a1859d402c4cb77a7"
 
   url "https://github.com/guerrerocarlos/storage-saver-studio/releases/download/v#{version}/SHA256SUMS.txt"
   name "Storage Saver Studio"
