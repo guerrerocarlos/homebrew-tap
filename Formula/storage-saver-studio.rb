@@ -1,14 +1,14 @@
 class StorageSaverStudio < Formula
   desc "Native macOS RAW editor and JPEG/AVIF HDR photo lab"
   homepage "https://github.com/guerrerocarlos/storage-saver-studio"
-  url "https://github.com/guerrerocarlos/storage-saver-studio/releases/download/v1.2.2/StorageSaverStudio-1.2.2-macos-arm64.tar.gz"
-  version "1.2.2"
-  sha256 "5c28107dec7b3f8396e308fb8a18692f8521261c341dc2eb141d7c96991b2eac"
+  url "https://github.com/guerrerocarlos/storage-saver-studio/releases/download/v1.3.0/StorageSaverStudio-1.3.0-macos-arm64.tar.gz"
+  version "1.3.0"
+  sha256 "80af16cb7d559c3b7da031a10290bb66fb41ecd96922265e05cc8f2cd2cfa02d"
   version_scheme 1
 
   bottle do
-    root_url "https://github.com/guerrerocarlos/storage-saver-studio/releases/download/v1.2.2"
-    sha256 cellar: :any, arm64_sequoia: "5d370978f2af6a7f1c7b6c5bac5d9a4f98bb06a2c1cf329fd7a977896689dda3"
+    root_url "https://github.com/guerrerocarlos/storage-saver-studio/releases/download/v1.3.0"
+    sha256 cellar: :any, arm64_sequoia: "3124256624017cc46675db863ef5174e652d14b2afb44fc808970563493b45ff"
   end
 
   depends_on macos: :sequoia
