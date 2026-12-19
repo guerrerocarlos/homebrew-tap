@@ -1,9 +1,9 @@
 class IphonePhotoBackup < Formula
   desc "Back up photos and videos from iPhones, cameras and drives"
   homepage "https://github.com/guerrerocarlos/iphone-photo-backup"
-  url "https://github.com/guerrerocarlos/iphone-photo-backup/releases/download/v1.0.5/iPhonePhotosBackup-1.0.5-macos-arm64.tar.gz"
-  version "1.0.5"
-  sha256 "48ef76bc4d528d799006489631396dce3a6d64b39e367ed4eb5ba246f7dff864"
+  url "https://github.com/guerrerocarlos/iphone-photo-backup/releases/download/v1.0.6/iPhonePhotosBackup-1.0.6-macos-arm64.tar.gz"
+  version "1.0.6"
+  sha256 "75738791fe75c67e616123450ee344a9d3e40b0ca35291cffa0e37e657fb44a6"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
