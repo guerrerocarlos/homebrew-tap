@@ -26,11 +26,19 @@ Apple Silicon, macOS 14 or later. Includes the native disk usage map and an Appl
 brew install guerrerocarlos/tap/drive-viewer && drive-viewer
 ```
 
+### iPhone Photos Backup
+
+Apple Silicon, macOS 14 or later. Back up photos and videos from iPhones, cameras and drives.
+
+```sh
+brew install guerrerocarlos/tap/iphone-photo-backup && iphone-photo-backup
+```
+
 ### Applications shortcuts
 
 The commands above install one formula each and launch the app. On first launch each app adds a shortcut to `/Applications`, falling back to `~/Applications` if the shared folder isn’t writable. The shortcut follows Homebrew upgrades. Existing apps and shortcuts stay in place.
 
-To restore a missing shortcut, run the launcher again and choose **Add to Applications** in the app menu. When uninstalling the formula, move the app-created shortcut to the Trash. If you installed a shortcut cask previously, keep it to manage the existing shortcut, including a custom `--appdir`. All three apps use ad hoc signatures and have no Apple notarization.
+To restore a missing shortcut, run the launcher again and choose **Add to Applications** in the app menu. When uninstalling the formula, move the app-created shortcut to the Trash. If you installed a shortcut cask previously, keep it to manage the existing shortcut, including a custom `--appdir`. All four apps use ad hoc signatures and have no Apple notarization.
 
 ### NetSpeedMonitor
 
@@ -72,4 +80,4 @@ Check the package sources with `brew info` and open the app from Applications. O
 
 ## Release maintenance
 
-This repository owns the package definitions. The [release workflow](.github/workflows/releases.yml) checks public GitHub Releases twice an hour and can also run manually. It validates release checksums and GitHub asset digests, checks the Studio bottle, then tests changes on macOS before committing. Journal Daemon tracks its source branch directly. Run `python3 scripts/sync.py storage-saver-studio --verify` with GitHub CLI to recheck an existing pin. Other accepted project names are `drive-speed` and `NetSpeedMonitor`.
+This repository owns the package definitions. The [release workflow](.github/workflows/releases.yml) checks public GitHub Releases twice an hour and can also run manually. It validates release checksums and GitHub asset digests, checks the Studio bottle, then tests changes on macOS before committing. Journal Daemon tracks its source branch directly. Run `python3 scripts/sync.py storage-saver-studio --verify` with GitHub CLI to recheck an existing pin. Other accepted project names are `drive-speed`, `iphone-photo-backup` and `NetSpeedMonitor`.

@@ -25,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for project in NetSpeedMonitor drive-speed storage-saver-studio; do
+          for project in NetSpeedMonitor drive-speed iphone-photo-backup storage-saver-studio; do
             python3 scripts/sync.py "$project"
           done
           if ! git diff --quiet -- Formula Casks; then
@@ -58,7 +58,7 @@ jobs:
           tap="$(brew --repo guerrerocarlos/tap)"
           cp Formula/*.rb "$tap/Formula/"
           cp Casks/*.rb "$tap/Casks/"
-          for name in drive-speed storage-saver-studio; do
+          for name in drive-speed iphone-photo-backup storage-saver-studio; do
             if git diff --quiet -- "Formula/$name.rb" "Casks/$name-app.rb"; then continue; fi
             scripts/test-shortcut.sh "$name"
           done

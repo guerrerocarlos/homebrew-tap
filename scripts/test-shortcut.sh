@@ -4,6 +4,7 @@ set -euo pipefail
 : "${RUNNER_TEMP:?Requires a clean runner}"
 name="$1"
 case "$name" in
+  iphone-photo-backup) app="iPhone Photos Backup.app"; icon=AppIcon.icns ;;
   drive-speed) app="Drive Speed.app"; icon=DriveSpeed.icns ;;
   drive-viewer) app="Drive Viewer.app"; icon=DriveViewer.icns ;;
   storage-saver-studio) app="Storage Saver Studio.app"; icon=AppIcon.icns ;;
@@ -27,6 +28,8 @@ test -L "$link"
 test "$(readlink "$link")" = "$(brew --prefix)/opt/$name/$app"
 test "$link" -ef "$(brew --prefix "$name")/$app"
 test -s "$link/Contents/Resources/$icon"
+
+if [[ "$name" == iphone-photo-backup ]]; then exit 0; fi
 
 # Verify the old cask still manages its own link for existing installations.
 mv "$link" "$RUNNER_TEMP/$name-first-launch.app"

@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = {"drive-speed": "DriveSpeed", "storage-saver-studio": "StorageSaverStudio",
-            "NetSpeedMonitor": "NetSpeedMonitor"}
+            "NetSpeedMonitor": "NetSpeedMonitor", "iphone-photo-backup": "iPhonePhotosBackup"}
 
 
 def replace(text, pattern, value):
@@ -76,7 +76,7 @@ def sync(project, directory, verify):
         text = replace(text, r'^    root_url ".*"$', f'    root_url "{release}"')
         text = replace(text, r'^    sha256 cellar: .*$', f'    sha256 cellar: :any, arm64_sequoia: "{fetch(bottle)}"')
     updates = {primary: text}
-    if not net:
+    if project in {"drive-speed", "storage-saver-studio"}:
         shortcut = ROOT / f"Casks/{project}-app.rb"
         updates[shortcut] = pin(shortcut.read_text(), manifest_digest)
     for path, content in updates.items():
