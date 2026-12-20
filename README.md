@@ -80,4 +80,14 @@ Check the package sources with `brew info` and open the app from Applications. O
 
 ## Release maintenance
 
-This repository owns the package definitions. The [release workflow](.github/workflows/releases.yml) checks public GitHub Releases twice an hour and can also run manually. It validates release checksums and GitHub asset digests, checks the Studio bottle, then tests changes on macOS before committing. Journal Daemon tracks its source branch directly. Run `python3 scripts/sync.py storage-saver-studio --verify` with GitHub CLI to recheck an existing pin. Other accepted project names are `drive-speed`, `iphone-photo-backup` and `NetSpeedMonitor`.
+As soon as a stable GitHub release and all its assets are public, run the [tap workflow](https://github.com/guerrerocarlos/homebrew-tap/actions/workflows/releases.yml) on `main` for that app. A maintainer can start it from GitHub Actions or with GitHub CLI.
+
+```sh
+gh workflow run releases.yml --repo guerrerocarlos/homebrew-tap -f project=iphone-photo-backup
+```
+
+Use `iphone-photo-backup`, `drive-speed`, `storage-saver-studio` or `NetSpeedMonitor` for the project. For Studio, wait for the Apple Silicon bottle to finish uploading. The tap only checks the selected project when requested.
+
+The workflow checks the latest stable release against the pinned version. For a new version it verifies the checksums and GitHub asset digests, tests installation on macOS, then commits the updated formula or cask to `main`. Check the run result and confirm the published version before considering the release complete. If a check fails, fix the release and run the same command again.
+
+To recheck an existing pin locally, run `python3 scripts/sync.py iphone-photo-backup --verify` from this checkout. Drive Viewer has its own release process. Journal Daemon tracks its source branch directly.

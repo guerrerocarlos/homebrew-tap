@@ -1,8 +1,17 @@
 name: Update Homebrew releases
+run-name: Update Homebrew for ${{ inputs.project }}
 on:
-  schedule:
-    - cron: "12,42 * * * *"
   workflow_dispatch:
+    inputs:
+      project:
+        description: App with a published stable release
+        type: choice
+        required: true
+        options:
+          - iphone-photo-backup
+          - drive-speed
+          - storage-saver-studio
+          - NetSpeedMonitor
 
 permissions:
   contents: read
@@ -13,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.sync.outputs.changed }}
@@ -23,11 +33,10 @@ jobs:
       - id: sync
         env:
           GH_TOKEN: ${{ github.token }}
+          PROJECT: ${{ inputs.project }}
         run: |
           set -euo pipefail
-          for project in NetSpeedMonitor drive-speed iphone-photo-backup storage-saver-studio; do
-            python3 scripts/sync.py "$project"
-          done
+          python3 scripts/sync.py "$PROJECT"
           if ! git diff --quiet -- Formula Casks; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             git diff -- Formula Casks > "$RUNNER_TEMP/pins.patch"
