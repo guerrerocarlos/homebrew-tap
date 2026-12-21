@@ -8,6 +8,9 @@ class IphonePhotoBackup < Formula
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
+  # Rewriting the bundled AFC library IDs invalidates the app signature.
+  preserve_rpath
+
   def install
     # Homebrew may enter the only directory in the archive when staging it.
     contents = (buildpath/"Contents").directory? ? buildpath/"Contents" : buildpath/"iPhone Photos Backup.app/Contents"
